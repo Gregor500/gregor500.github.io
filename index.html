@@ -4619,7 +4619,7 @@ function navigate(id,smooth=false){
  if(Object.hasOwn(landmarks,id)){
    const [index,position]=landmarks[id],s=seq[index];
    aim(s);if(id==='splint')showSplint(s);else seek(s,position);
-   s.title.focus({preventScroll:true});if(id==='workshop')openProject(2,2);
+   s.title.focus({preventScroll:true});if(id==='workshop')openProject(index,s.p[8].findIndex(([key])=>key==='charon-frame'));
    if(id==='night')openProject(4,projects[4][8].findIndex(([key])=>key==='kang-sleep'));return
  }
  if(n>=0){
