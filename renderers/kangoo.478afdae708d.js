@@ -1,4 +1,4 @@
-window.makeKangoo = async function makeKangoo(canvas,unused,photoSource,notify) {
+window.makeKangoo = async function makeKangoo(canvas,campMatch,photoSource,notify) {
 'use strict';
 const cv=canvas,ctx=cv.getContext('2d'),PI=Math.PI,cos=Math.cos,sin=Math.sin,cl=x=>Math.min(1,Math.max(0,x)),sm=x=>(x=cl(x),x*x*(3-2*x)),mix=(a,b,t)=>a+(b-a)*t,scale=(a,s)=>a.map(x=>x*s),add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>add(a,scale(b,-1)),lerp=(a,b,t)=>add(a,scale(sub(b,a),t)),unit=a=>scale(a,1/(Math.hypot(...a)||1)),cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d],zero=[0,0,0],up=[0,0,1],side=[1,0,0],front=[0,1,0];
 const meshes={};let currentAz,currentEl;
@@ -77,7 +77,7 @@ function rod(p,q,r,col,n=14){
 
 }
 
-let seatQ=0,pullOut=0,trip=0;
+let seatQ=0,pullOut=0,trip=0,parked=0;
 function tripProgress(t){
  const pts=[[0,0],[.214,.344],[.235,.367],[.344,.379],[.409,.48],[.5,.6],[.567,.7],[.59,.714],[.614,.728],[.677,.781],[.708,.817],[.744,.844],[.877,.862],[1,.862]];
  let b=Math.max(1,pts.findIndex(a=>a[0]>=t)),[u,y]=pts[b-1],[v,z]=pts[b];
@@ -166,10 +166,17 @@ function seatCamera(){
 const black=pal.length,linen=black+1,rim=black+2,navy=black+3,red=black+4,red2=black+5,deep=black+6;
 pal.push([18,19,23],[212,192,151],[191,164,126],[42,61,119],[209,66,40],[231,85,47],[120,44,37]);
 const rideFade=()=>sm((trip-.21)/.033)*(1-sm((trip-.323)/.027));
-const sleepFade=()=>sm((trip-.741)/.044)*(1-sm((trip-.863)/.025));
+const sleepFade=()=>sm((trip-.741)/.044);
+// Fit the mattress edge and both headrests with a rear-facing pinhole camera.
+const distance=1891, focal=1539, magnification=focal/distance;
+const {start:matchAt,extra,box:[left,top,photoW,photoH]}=campMatch;
+const photoX=left+photoW/2,photoY=top+(photoH+extra)/2;
+// Match the SVG's xMidYMid meet fit inside the 93% by 94% photo area.
+const spanW=photoW/(.93*magnification),spanH=(photoH+extra)/(.94*magnification);
 function tripCamera(){
- const ride=rideFade(),sleep=sm((trip-.741)/.044),rear=sm((trip-.861)/.078);
- for(const [a,aim,w,h,b,e] of [[ride,[0,51,530],2060,1530,.08,.157],[sleep,[0,404,420],2250,1770,.075,.265],[rear,[67,380,471],2215,2824,0,.216]]){
+ const ride=rideFade(),sleep=sleepFade();
+ for(const [a,aim,w,h,b,e] of [[ride,[0,51,530],2060,1530,.08,.157],[sleep,[0,404,420],2250,1770,.075,.265],
+   [parked,[0,0,789],spanW,spanH,0,.072]]){
    if(a<=0)continue;
    anchor=[lerp(anchor[0],aim,a),mix(anchor[1],w,a),mix(anchor[2],h,a)];
    currentAz=mix(currentAz,b+az,a);currentEl=mix(currentEl,e+el,a);
@@ -178,7 +185,7 @@ function tripCamera(){
 }
 const cachedScenes={};
 function travelKit(){
- const ride=rideFade()+sm((trip-.888)/.034),sleep=sleepFade(),a=ride+sleep;if(a<=0)return;
+ const ride=rideFade(),sleep=sleepFade(),a=ride+sleep;if(a<=0)return;
  const key=sleep?'sleep':'ride',start=groups.length;
  if(!cachedScenes[key]){
    sceneProps(!!sleep);
@@ -231,12 +238,20 @@ function sceneProps(sleep){
    blob(205,-360,547,192,91,29,navy,.79);
    blob(171,-292,537,272,66,48,red2,.84,p=>p,rot(up,-.24));
    blob(0,-225,472,77,230,89,red,.88,p=>p,rot(up,-.23));
+   // The end of the sleeping bag folds down over the edge of the mattress.
+   blob(270,-603,386,183,131,101,red,.67,p=>p,rot(front,-.2));
+   blob(121,-608,405,56,86,75,navy,.88,p=>p,rot(front,-.27));
  }
  const bx=sleep?-306:0,by=sleep?-260:-310,w=sleep?260:516,d=sleep?346:295;
- blob(bx,by,base+42,w,d,43,linen,.33);
+ const drape=([x,y,z])=>{
+    const over=sm((-y-460)/150);
+    return [x,y-132*over,z-56*over];
+ };
+ const shape=sleep?drape:undefined;
+ blob(bx,by,base+42,w,d,43,linen,.33,shape);
  for(let s of [-1,1]){
-    blob(bx+s*(w-52),by,base+80,58,d,76,rim,.52);
-    blob(bx,by+s*(d-44),base+75,w-27,51,64,linen,.57)
+    blob(bx+s*(w-52),by,base+80,58,d,76,rim,.52,shape);
+    blob(bx,by+s*(d-44),base+75,w-27,51,64,linen,.57,shape)
  }
 }
 
@@ -265,7 +280,11 @@ function dogSticker(project,scale){
  if(!dog.loaded)return;
  const weight=sm((mixIn-.26)/.74)*(1-sm((Math.hypot(az,el)-.075)/.39));
  if(weight<.003)return;
- const [x,y]=project(dog.seat),unit=scale*dog.scale;
+ // Register the original pixels of the dog before dissolving to the same photo.
+ const [px,py]=project(dog.seat),photoScale=scale/magnification;
+ const x=mix(px,cv.width/2+(dog.paw[0]-photoX)*photoScale,parked);
+ const y=mix(py,cv.height/2+(dog.paw[1]-photoY)*photoScale,parked);
+ const unit=mix(scale*dog.scale,photoScale,parked);
  ctx.save();ctx.translate(x,y);ctx.scale(unit,unit);
  ctx.globalAlpha=.41*weight;
  ctx.save();ctx.scale(1,.21);ctx.translate(0,-95);
@@ -273,8 +292,9 @@ function dogSticker(project,scale){
  shade.addColorStop(0,'#2b1c12');shade.addColorStop(1,'#2b1c1200');
  ctx.fillStyle=shade;ctx.fillRect(-245,-245,490,490);ctx.restore();
  ctx.translate(-dog.paw[0],-dog.paw[1]);
- ctx.globalAlpha=weight;ctx.strokeStyle='#fff';ctx.lineWidth=dog.edge;
+ ctx.globalAlpha=weight*(1-parked);ctx.strokeStyle='#fff';ctx.lineWidth=dog.edge;
  ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke(dog.path);
+ ctx.globalAlpha=weight;
  ctx.clip(dog.path,'evenodd');ctx.drawImage(dog.image,0,0);
  ctx.restore();
 }
@@ -374,10 +394,11 @@ function camera(){
 
 
 let dep,im,buf,stage=document.createElement('canvas'),sctx=stage.getContext('2d');
-function raster(g,W,H,cam,sc,ox,oy,z0,slit,bits){
+function raster(g,W,H,cam,sc,ox,oy,z0,perspective,bits){
   let {mesh:{ix,p:base},pos,mat,col}=g,[r,gc,b]=pal[col];
   const m=mm(cam,mat),[dx,dy,dz]=mul(cam,pos),p=g.mesh.scratch??=new Float32Array(base.length);
   const xAdd=ox+dx*sc,yAdd=oy+dy*sc,zAdd=(dz-z0)*sc;
+  const centreY=H/2-parked*extra*.5*sc/magnification;
   const opacity=Math.round(255*(g.opacity??1));
   if(!opacity)return;
   for(let i=0;i<base.length;i+=3){
@@ -385,6 +406,13 @@ function raster(g,W,H,cam,sc,ox,oy,z0,slit,bits){
     p[i]=(m[0]*x+m[1]*y+m[2]*z)*sc+xAdd;
     p[i+1]=(m[3]*x+m[4]*y+m[5]*z)*sc+yAdd;
     p[i+2]=(m[6]*x+m[7]*y+m[8]*z)*sc+zAdd;
+    if(perspective){
+      // Apply the same perspective divide to screen coordinates and depth.
+      const k=1/(1-p[i+2]*perspective);
+      p[i]=W/2+(p[i]-W/2)*k;
+      p[i+1]=centreY+(p[i+1]-H/2)*k;
+      p[i+2]*=k;
+    }
   }
   for(let k=0;k<ix.length;k+=3){
    let i=ix[k]*3,j=ix[k+1]*3,l=ix[k+2]*3;
@@ -453,10 +481,10 @@ function paint(pct){
  const [u0,v0,z0]=mul(cam,anchor[0]);
  const sc=Math.min(W/anchor[1],H/anchor[2]),ox=W*.5-u0*sc,oy=H*.5-v0*sc;
  const proj=p=>{let [x,y,z]=mul(cam,p);return [x*sc+ox,y*sc+oy,z*sc]};
- const slit=0;
+ const perspective=parked/(distance*sc);
  const bits=new Uint32Array(buf.buffer);
- for(let g of groups)if((g.opacity??1)===1)raster(g,W,H,cam,sc,ox,oy,z0,slit,bits);
- for(let g of groups)if((g.opacity??1)!==1)raster(g,W,H,cam,sc,ox,oy,z0,slit,bits);
+ for(let g of groups)if((g.opacity??1)===1)raster(g,W,H,cam,sc,ox,oy,z0,perspective,bits);
+ for(let g of groups)if((g.opacity??1)!==1)raster(g,W,H,cam,sc,ox,oy,z0,perspective,bits);
  ink(W,H,ratio);
  sctx.putImageData(im,0,0);ctx.clearRect(0,0,W,H);
  if(floor&&e0>.02){
@@ -501,7 +529,8 @@ function paint(pct){
 
 
 return function draw(progress,motion,yaw=0,pitch=0){
- const free=1-sm((progress-.862)/.08);
+ parked=sm((progress-.808)/(matchAt-.808));
+ const free=1-parked;
  trip=progress;progress=tripProgress(trip);seatQ=progress;pullOut=248*(sm((progress-.739)/.055)-sm((progress-.868)/.036));
  const times=[[0,0],[.38,.483],[.493,.623],[.60,.645],[.701,.768],[.903,.82],[.951,.965],[1,1]];
  let b=times.findIndex(m=>m[0]>=progress);b=Math.max(1,b);let [u,y]=times[b-1],[v,z]=times[b];time=mix(y,z,cl((progress-u)/(v-u)));groups=[];guides=[];floor=null;az=yaw*free;el=pitch*free;moving=!!motion;
