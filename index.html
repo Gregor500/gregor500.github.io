@@ -1051,7 +1051,7 @@ nav a:hover,nav button:hover,.browse button:hover,.pg button:hover,.view-album:h
     <button class="jc-reset" type="button" aria-label="Reset parameters and view">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3.3 10.1a9 9 0 1 1 1.15 7"/></svg>Reset
     </button>
-    <button class="jc-exit" type="button" aria-label="Close configurator" autofocus>
+    <button class="jc-exit" type="button" aria-label="Close configurator">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>
     </button>
   </header>
@@ -1258,6 +1258,70 @@ nav a:hover,nav button:hover,.browse button:hover,.pg button:hover,.view-album:h
 #gj-config .jc-presence .jc-toggle{font:14px Arial,sans-serif;min-height:34px;color:var(--ink)}#gj-config .jc-toggle b{font-weight:500}
 #gj-config .jc-members button.omitted{text-decoration:line-through dashed;text-decoration-thickness:1.5px;opacity:.65}
 #gj-config .jc-head{margin-bottom:10px}
+
+/* In the sequence the actual editor sits between the header and the
+   chapter controls. Native page scrolling remains available everywhere. */
+.s0 .stage.showing-joint :is(.left,.plate,.focus,.rotate){visibility:hidden}
+.s0 .stage.showing-joint .model{grid-area:auto;position:absolute;inset:var(--head) 0 var(--dock);margin:0}
+#gj-config.in-sequence{
+ position:absolute;z-index:3;inset:var(--head) 0 calc(var(--dock) + 60px);
+ width:100%;height:auto;max-width:1220px;max-height:800px;padding:0;
+ --side:clamp(16px,2.4vw,36px);--row:clamp(32px,5svh,48px);
+ border-radius:14px;box-shadow:0 0 0 1px #17233417,0 8px 26px #1723340a;
+ overscroll-behavior:auto
+}
+#gj-config.in-sequence .jc-top{flex-basis:clamp(46px,6.6svh,62px)}
+#gj-config.in-sequence .jc-pane{overscroll-behavior:auto;padding-block:12px}
+#gj-config.in-sequence .jc-actions{padding-bottom:10px}
+#gj-config.in-sequence .jc-shape{padding-top:10px;margin-top:8px}
+#gj-config.in-sequence .jc-note{padding-top:6px}
+#gj-config.in-sequence canvas{touch-action:pan-y pinch-zoom}
+#gj-config.in-sequence .jc-rows input{touch-action:pan-y}
+#gj-config.in-sequence .jc-top button:focus-visible{outline-offset:-3px}
+@media(min-width:741px) and (max-height:780px){
+ #gj-config.in-sequence .jc-shape{display:none;margin:0;padding:0;border:0}
+ #gj-config.in-sequence .jc-pane[data-surface=true] .jc-shape{display:block}
+ #gj-config.in-sequence .jc-pane[data-surface=true] .jc-member-panel{display:none}
+ #gj-config.in-sequence .jc-members .jc-surface-btn{display:flex}
+}
+@media(max-width:860px),(max-width:1099px) and (orientation:portrait){
+ #gj-config.in-sequence{bottom:calc(var(--dock) + 52px)}
+}
+@media(max-width:740px){
+ #gj-config.in-sequence{--side:13px;--row:clamp(30px,4.7svh,44px);max-width:560px}
+ #gj-config.in-sequence .jc-pane{height:calc(120px + 3 * var(--row));max-height:55%;padding-block:0}
+ #gj-config.in-sequence .jc-head{padding-block:4px;margin-bottom:0}
+ #gj-config.in-sequence .jc-presence{margin-bottom:2px}
+ #gj-config.in-sequence .jc-actions{padding-bottom:4px}
+ #gj-config.in-sequence .jc-view{min-height:0}
+ #gj-config.in-sequence .jc-hint,#gj-config.in-sequence .jc-note{display:none}
+ #gj-config.in-sequence .jc-pane button{min-height:32px}
+ #gj-config.in-sequence .jc-members button{width:34px}
+ #gj-config.in-sequence .jc-members .jc-surface-btn{width:auto;padding-inline:8px}
+ #gj-config.in-sequence .jc-rows label{grid-template-columns:58px minmax(0,1fr) 42px}
+ .s0 .stops{justify-content:space-between;gap:0}
+}
+@media(max-width:375px){
+ .s0 .stops button{font-size:clamp(12px,3.55vw,13px)}
+ #gj-config.in-sequence .jc-symbol{display:none}
+ #gj-config.in-sequence .jc-toggle{font-size:12px;padding-inline:6px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #gj-config.in-sequence{--side:10px;--row:30px;bottom:calc(var(--dock) + 42px)}
+ #gj-config.in-sequence .jc-body{display:grid;grid-template-columns:1fr minmax(284px,47%)}
+ #gj-config.in-sequence .jc-pane{height:100%;max-height:100%;padding-block:0}
+ #gj-config.in-sequence .jc-top{flex-basis:40px}
+ #gj-config.in-sequence .jc-head{margin:0;padding:3px 0}
+ #gj-config.in-sequence .jc-presence,#gj-config.in-sequence .jc-sockets,#gj-config.in-sequence .jc-hint,#gj-config.in-sequence .jc-note{display:none}
+ #gj-config.in-sequence .jc-actions{padding-bottom:3px}
+ #gj-config.in-sequence .jc-pane button{min-height:30px}
+ .s0 .stops button{font-size:clamp(11px,1.64vw,14px)}
+ .s0 .stops{gap:4px;justify-content:space-between}
+}
+@media(prefers-reduced-motion:no-preference){
+ #gj-config.in-sequence{animation:joint-arrive .25s cubic-bezier(.15,.7,.25,1)}
+ @keyframes joint-arrive{from{opacity:0;transform:translateY(12px) scale(.98)}}
+}
 </style>
 
 <script>
@@ -1478,7 +1542,16 @@ cv.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return;
  cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch,e.pointerId]
 };
-cv.onpointermove=e=>{if(drag&&e.pointerId===drag[4]){yaw=drag[2]-(e.clientX-drag[0])*.012;pitch=clamp(drag[3]+(e.clientY-drag[1])*.012,-1.49,1.49);draw()}};
+cv.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag[4])return;
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+ if(study&&e.pointerType==='touch'&&!drag[5]){
+   if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(dy))return;
+   drag[5]=true
+ }
+ editStudy();
+ yaw=drag[2]-dx*.012;pitch=clamp(drag[3]+dy*.012,-1.49,1.49);draw()
+};
 cv.onlostpointercapture=()=>{drag=null};
 new ResizeObserver(draw).observe(model);
 function animation(open){
@@ -1527,7 +1600,61 @@ window.openJoint=source=>{
  root.showModal();pane.scrollTop=0;
  exit.focus({preventScroll:true});draw();animation(true)
 };
-function hide(){if(root.open)animation(false)}
+// This is a non-modal presentation of the same editor. Keep the saved
+// manual setup separate until the visitor edits this example themselves.
+const home=root.parentNode,slug=q('.jc-slug');
+let study=null;
+function leaveStudy(){
+ if(!study)return;
+ const {saved,edited,stage}=study;
+ study=null;
+ drag=null;dropWorkers();
+ root.open=false;
+ root.classList.remove('in-sequence');
+ stage.classList.remove('showing-joint');
+ home.append(root);
+ slug.textContent='Interactive study';
+ if(!edited)[members,active,only,yaw,pitch,film,inflate,anchors,surfaceActive]=saved;
+ sync()
+}
+// [progress, tilt, turn, diameter] for member 01. The same values drive
+// the range inputs, the bore and the timber, for every scroll direction.
+const poses=[[0,0,0,28],[.28,18,0,28],[.57,-12,17,28],[.82,-10,-15,34],[1,0,0,28]];
+window.scrollJoint=(stage,t,skip)=>{
+ if(t==null){leaveStudy();return}
+ if(!study){
+   if(root.open)return;
+   study={stage,skip,edited:false,saved:[members,active,only,yaw,pitch,film,inflate,anchors,surfaceActive]};
+   reset();only=false;
+   stage.append(root);stage.classList.add('showing-joint');
+   root.classList.add('in-sequence');root.open=true;pane.scrollTop=0;
+   slug.textContent='Socket angles';
+   sync()
+ }
+ if(study.edited||study.t===t)return;
+ study.t=t;
+ const i=poses.findIndex((a,k)=>k>0&&t<=a[0]);
+ const a=poses[i-1],b=poses[i],u=(t-a[0])/(b[0]-a[0]),mix=u*u*(3-2*u);
+ let changed=false;
+ for(let j=0;j<3;j++){
+   const value=Math.round(a[j+1]+mix*(b[j+1]-a[j+1]));
+   if(value===members[0][j])continue;
+   members[0][j]=value;field(inputs[j],value,j<2?'°':' mm');changed=true
+ }
+ if(changed)draw()
+};
+function editStudy(){
+ if(study&&!study.edited){study.edited=true;slug.textContent='Interactive study'}
+}
+root.addEventListener('input',editStudy);
+root.addEventListener('click',e=>{if(e.target.closest('button:not(.jc-exit)'))editStudy()},true);
+function hide(){
+ if(study){study.skip();return}
+ if(root.open)animation(false)
+}
+document.addEventListener('keydown',e=>{
+ if(study&&e.key==='Escape'&&!document.querySelector('dialog:modal')){e.preventDefault();hide()}
+});
 exit.onclick=hide;
 root.addEventListener('cancel',e=>{e.preventDefault();hide()});
 root.addEventListener('close',restore);
@@ -1950,7 +2077,7 @@ function projectRecord(record,expanded=false){
  return '<dl class="facts">'+rows.filter(([k,v])=>k&&v).map(renderRow).join('')+'</dl>';
 }
 
-const projects=[{"id":"liide","units":1.28,"steps":[[0,"Socket geometry","Two or three sockets with adjustable angles and diameters."],[0.218,"Sliding fit","Three offset holes let the dowels pass one another."],[0.397,"Two-bay frame","12 printed joints and 16 straight dowels."],[0.892,"Freeform study","The socket angles and dowel lengths change as the frame twists."],[0.952,"Workshop test","Checking the fit of individual printed joints."]],"gallery":[["28_1","The Grasshopper definition controls the joint in Rhino."],["28_9","Checking how a dowel fits the printed socket."],["28_8","The print layers follow the curve around the opening."],["28_7","A three-way workshop test. These prototypes show different iterations."]]},{"id":"grimes","units":2.65,"steps":[[0,"Lighthouse assembly","Six timber posts carry two platforms and a lantern."],[0.038,"Raising the tower","The upper deck lifts all six timber posts from the floor."],[0.076,"Top deck pivot","Each timber post swings on the lower bolt of its bracket."],[0.104,"Fixing bolt","The upper holes align as the post reaches its final angle."],[0.113,"Locked upright","The fixing bolt holds the post against the bracket."],[0.132,"Middle deck","The hexagonal steel frame fits between the posts."],[0.151,"Bolted plates","Two through-bolts secure each folded plate to its timber post."],[0.231,"Base frame","The lower frame ties the six posts together."],[0.275,"Lantern roof","Six steel sectors meet at the crown."],[0.327,"Ridge joint","Plates underneath the seam join the two sloping ribs."],[0.38,"Crown connection","Upper plates tie the paired ribs near the crown."],[0.42,"Roof skin","Two ceiling halves and a plywood skin close the frame."],[0.454,"Complete lantern","The lantern lifts onto the upper platform as one unit."],[0.514,"Removable trolleys","Two frames slot into the base. Six Räder Busch Hebewunder pneumatic castors lift the entire lighthouse clear of the stage."],[0.617,"Set model","The lighthouse, shed and church share one stage."],[0.737,"Split roof","The two halves slide apart along the ridge to clear the tree."],[0.772,"Removable walls","The wall panels lift away independently of the tree."],[0.829,"Hinged panel","An L-shaped pin joins the front panel to the timber roof frame."],[0.856,"Tree foot","The trunk slides over a single pin on the floor frame."],[0.882,"Tree to shed","An L-shaped pin slides through the sleeves of the two Splint40 leaves."],[0.891,"Nested tubes","A 35 mm branch tube slides into a 40 mm sleeve."],[0.918,"Hand-formed branches","Alupex tubing bends into natural curves and slides into welded aluminium receivers."],[0.96,"Workshop","The lantern frame during fabrication."]],"gallery":[["53_2","The lantern frame in the workshop."],["53_1","Set concept by José Cura for the cancelled staging."],["plate1","First folded bracket for the centre platform. The drawing shows the flat pattern and folded part."],["plate2","Return plate with a second bend for the centre platform. The drawing shows the flat pattern and folded part."],["plate3","Wider four-hole plate for the centre platform. The drawing shows the flat pattern and folded part."],["53_12","Lantern roof construction drawing."],["54_11","The shed, tree and shared base in an exploded drawing."],["54_7","Inside the shed, looking up at the tree mount."],["54_3","The tree takes shape alongside the deck panels."]]},{"id":"charon","units":1.58,"steps":[[0,"Swing arm","Early layout with schematic drive units and jack."],[0.09167,"Pivot assembly","Removable pin and two flanged bushings per sleeve."],[0.23229000000000002,"Dolly chassis","Internal swing arm and four swivel casters."],[0.31417,"Jack mounts","12 V jack between chassis and swing arm."],[0.38359,"Pivot tubes","Removable side plates and separate jack mounts."],[0.50374,"Jack retraction","Retracted jack with swing arm raised."],[0.58384,"Free rolling","Drive wheels clear of the floor, casters in contact."],[0.65682,"Twin podiums","Opposing drive orientations."],[0.68886,"Reusable podiums","Two modular platforms, 2 m × 1 m each."],[0.76095,"Hull","Curved timber cladding across both podiums."],[0.826,"Stage layout","Two mountain flats, three pairs of side pieces and overhead borders."],[0.91,"The Underworld","Boat downstage of staggered flats in Jaanus Laagriküll’s set."]],"gallery":[["plan","Stage plan with the boat, revolve, mountain flats and flying positions. Drawing by Gregor Jürna."],["charon-frame","Workshop footage · the steel hull and mast before the deck panels go on."],["charon-wheels","Workshop footage · the end of the chassis, a temporary clamp and a swivel caster."]]},{"id":"rebane","units":0.99,"steps":[[0,"Adult vixen","3D printing was much faster than soldering 20 wire frames by hand."],[0.1725,"Dog","Scanned frame with round eye loops and an extended muzzle."],[0.3375,"Young vixens","Print model with narrower cheeks and pointed ears."],[0.4395,"Print layout","Four frames nested diagonally on one bed."],[0.56625,"Print layers","442 layers with temporary supports beneath the ears."],[0.778,"Print supports","Temporary bridges hold the thin loops in place during printing."],[0.878,"Väike kaval rebane","Young vixen mask after support removal."]],"gallery":[["50_1","The narrow cheek loops after support removal."],["50_4","A young vixen with the print supports still attached."],["50_3","The printed frame in profile."]]},{"id":"kangoo","units":1.47,"steps":[[0,"Cabin scan","Clearances between door trim, roof and seatbacks."],[0.15,"Upright partition","Two roof latches on the tall grille behind the bench."],[0.22,"Travel position","Dog bed between the boot supports."],[0.343,"Rear platform","Short grille hinged towards the rear door supports."],[0.394,"Seat clearance","Front seats tipped forward, rear backrests folded flat."],[0.507,"Front platform","Tall grille resting on the folded rear seatbacks."],[0.596,"Telescoping section","12 sliding tubes linked by one end rail."],[0.702,"Full extension","End rail just behind the tilted front seats."],[0.76,"Sleeping position","Mattress across both grilles, storage underneath."],[0.9,"Parked for the night","The dog’s bed and sleeping bag share the raised platform."]],"gallery":[["3_12","The short-wheelbase van."],["3_2","The cabin scan captures the interior envelope."],["3_4","Checking the steel frame on the bench."],["3_6","Checking the frame against a timber guide during fitting."],["3_9","The partition upright behind the seats."],["scanfit","Checking the frame against the original cabin scan in Inventor."],["latch","The upper draw latch secures the upright grille."],["folded","Both grilles down in the installed van."],["extend","The smaller tubes slide out of the main grille toward the front seats."],["kang-ride","On the road. Both grilles upright and the dog’s bed on the boot floor."],["kang-side","The sliding tubes reach the end rail behind the front seats."],["kang-extended","The fully extended platform seen through the rear doors."],["kang-sleep","Parked for the night. The dog’s bed and sleeping bag share the raised platform."]]},{"id":"pikler","units":1.24,"steps":[[0,"Hole grid","18 mm birch plywood, 11 mm holes at 50 mm centres, M10 bolts."],[0.111,"Frame","Two panels joined at the ridge and linked by base rails."],[0.24,"Printed corner","Ridge fitting bolted through the plywood."],[0.425,"3D-printed holds","Custom grip shapes on one grid · Select a hold to replay printing."],[0.623,"Rail position","90° rotation onto a second pair of holes."],[0.765,"Grip spacing","Adjustable reach between holds."],[0.907,"Installed grips","Short pegs and long rails in both orientations."]],"gallery":[["pik","A mix of horizontal and vertical grips on the finished frame."],["26_4","The triangular frame in the assembly model."],["26_6","The panel and strip layouts share an 18 mm plywood sheet."],["26_5","The CNC-cut panels at pickup."],["26_8","The corner connector."],["26_9","A hold with a fixing at each end."]]},{"id":"valofab","units":1.14,"steps":[[0,"Hand drafting","Manual offsets of both letter contours in Rhino."],[0.298,"Grasshopper","P6 definition for face, side strips and backing."],[0.62,"Valofab Studio","Adjustable letter depth controls both strip widths."],[0.858,"DXF output","Mirrored face, drilled backing and LED layout."]],"gallery":[["manual","Tracing the edge of a letter in Rhino."],["draft","Manual Rhino drawing with separate letter outlines."],["gh","Rhino and the Grasshopper definition side by side."],["p6_02","The P6 definition, reconstructed from the December 2024 Grasshopper file."],["p6_01","P6 inputs and fabrication outputs."],["44_5","Selecting and editing the side profile in Valofab."],["44_4","The profile picker in the workshop pilot."],["p6_07","A profile section in the browser editor."],["p6_13","Dimensions of the rear frame."],["44_8","Mirrored contours for the acrylic face."],["44_9","Backing outlines with mounting holes."],["44_11","LED centres on the same letterforms."]]},{"id":"van","units":1.32,"steps":[[0,"Accessory panels","Flat cutting layout with flanges along the edges."],[0.065,"CNC routing","Perforated faces with solid margins for folding."],[0.122,"Panel folds","Short tabs clear of the long flanges."],[0.219,"Cabinet blank","29 slots, stepped top and a 105 mm rear cutout."],[0.288,"Base folds","Four mitred flanges folded before the sides."],[0.368,"Side folds","Two 90° folds, short side first."],[0.555,"Cabinet fittings","Timber worktop, shelf, removable bin and fridge."],[0.812,"Side fittings","Perforated bag rack and worktop tap."],[0.939,"Installed cabinet","Open front for aisle access to the bin and fridge."]],"gallery":[["49_1","The installed cabinet with the storage bin above the fridge."],["vanpattern","Cabinet flat pattern, redrawn from the original DXF. The numbers follow the marked bend order."],["vanshell","The folded aluminium shell before installation."],["49_11","The workshop cutting sheet."],["49_8","Routing the perforations on the CNC bed."],["49_7","Checking the folded panel before installation."],["49_10","Clearance beside the bed in the finished van."]]},{"id":"tab","units":1.25,"steps":[[0,"Architectural concept","Brasebin Terrisse proposed a 45 m shelter with walls of reclaimed brick and concrete."],[0.305,"Steel detail","Posts, footplates and cross-bracing · Ruuben-Jaan Rekkor, RMDR OÜ."],[0.435,"Parallel frames","Two matching frames with tall posts on the same side."],[0.508,"Gabion cavity","200 mm cavity between baskets for posts and braces."],[0.622,"Wall infill","Two courses of baskets filled with reclaimed brick and concrete."],[0.701,"Glulam beams","Two sloping beams on four steel plates."],[0.736,"Rafter lap","600 mm side-by-side overlap per rafter."],[0.81,"Roof covering","Corrugated sheets on paired rafters."],[0.923,"Balti jaam, Tallinn","Completed bay · Photograph by Gregor Jürna."]],"gallery":[["proposal","Architectural proposal for a 45 m bus shelter by Brasebin Terrisse."],["tab13","Construction plan of the pavilion. Brasebin Terrisse."],["tab14","Elevation of the sloping roof and gabion wall. Brasebin Terrisse."],["tab15","Section between the two gabion walls. Brasebin Terrisse."],["tab16","Steel posts, bracing and base plate. Detail from RMDR OÜ, Ruuben-Jaan Rekkor."],["2_1","The completed pavilion at Balti jaam. Photograph by Gregor Jürna."],["2_5","Recovered masonry before assembly."],["2_17","Steel members laid out on site."],["2_7","The canopy connection during construction."],["2_3","Seating against the gabion wall. Photograph by Gregor Jürna."]]},{"id":"vorm","units":1.32,"steps":[[0,"Split mould","Removable printed sections around the spherical ends."],[0.18,"Extended arm","Three spheres in line on the longer arm."],[0.324,"Interlock","Illustrative compression and spring-back between four spheres."],[0.506,"Grid offset","Half a cell along X, Y and Z."],[0.604,"Interlocking grids","Two vertical pairs join the layers of horizontal casts."],[0.855,"Physical model","A single cast beside the interlocking stack."]],"gallery":[["mould","The printed mould separates in sections."],["cast","Opening the physical mould after casting."],["lock","The plan shows the half-cell offset along both horizontal axes."],["layer","A vertical piece joins adjacent layers."],["6_1","The assembled model beside the window."],["6_6","Two versions of the mould."],["6_2","Surface and seams on the cast units."],["6_8","Testing the lock between adjacent pieces."],["6_7","The workshop assembly."]]},{"id":"lasnamae","units":0.8,"steps":[[0,"Laagna Road","Bridge and red tower as survey landmarks."],[0.235,"Flight coverage","Camera positions in blue, with overlapping aerial views."],[0.468,"Survey comparison","Drag the divider between the drone survey and city model."]],"gallery":[["1_1","The reconstructed section of Laagna Road."],["1_2","Aerial view along the road."],["flight","The flight plan over Laagna Road, June 2019."],["1_4","Camera alignment over the survey area."],["1_7","The tower in the photogrammetric model."],["1_8","Municipal building volumes at the same location."]]},{"id":"koha","units":1.23,"steps":[[0,"Crossed kerfs","Two angled cuts cross inside the timber, leaving the outer ply intact."],[0.15,"Bent member","The wedges come out and the inner faces close for gluing."],[0.35,"Front arms","Bent members spanning pairs of triangular cores."],[0.545,"Third face","One bent member per face of the triangular core."],[0.698,"Fourth arm","Six bent members around four triangular cores."],[0.884,"Plywood joint","Three visible arms with kerfs at each bend."],[0.965,"Structural proposal","Repeating four-way joints across the timber structure."]],"gallery":[["11_1","The outer ply runs continuously around each bend."],["11_3","Concept sheet showing the junction and the proposed installation."],["11_2","An interior view of the proposed timber network."],["11_4","Installation section and site study."],["11_5","The proposed installation seen from the street."]]},{"id":"kuurakas","units":1.64,"steps":[[0,"Stage elevation","The marked elevation sets the balcony level."],[0.047,"Balcony modules","The centre span separates from the two stair landings."],[0.106,"Support spacing","The inner posts set the 5.8 m span for the beam study."],[0.167,"Beam selection","R10 · Self-weight and a 150 kg centre load."],[0.391,"200 × 50 × 4 mm","This aluminium tube was in stock and gave acceptable deflection for its weight."],[0.525,"Perimeter and spine","Each module uses the same 200 × 50 mm tube for its perimeter and central spine."],[0.607,"Stringers","The stringers run from the spine to the outer beams and support the deck."],[0.657,"Structural model","Posts support the balcony between two matching staircases."],[0.748,"Cladding","Deck panels, stairs and column casings cover the frame."],[0.893,"Clad model","The three balcony modules meet in front of the arched opening."]],"gallery":[["k1","Marked front elevation from the design atlas."],["k0","Marked plan from the same atlas."]]}].map(({id,units,steps,gallery})=>{
+const projects=[{"id":"liide","units":1.92,"steps":[[0,"Socket geometry","Two or three sockets with adjustable angles and diameters."],[0.184,"Socket angles","Tilt, turn and diameter control the first dowel and its socket."],[0.218,"Sliding fit","Three offset holes let the dowels pass one another."],[0.397,"Two-bay frame","12 printed joints and 16 straight dowels."],[0.892,"Freeform study","The socket angles and dowel lengths change as the frame twists."],[0.952,"Workshop test","Checking the fit of individual printed joints."]],"gallery":[["28_1","The Grasshopper definition controls the joint in Rhino."],["28_9","Checking how a dowel fits the printed socket."],["28_8","The print layers follow the curve around the opening."],["28_7","A three-way workshop test. These prototypes show different iterations."]]},{"id":"grimes","units":2.65,"steps":[[0,"Lighthouse assembly","Six timber posts carry two platforms and a lantern."],[0.038,"Raising the tower","The upper deck lifts all six timber posts from the floor."],[0.076,"Top deck pivot","Each timber post swings on the lower bolt of its bracket."],[0.104,"Fixing bolt","The upper holes align as the post reaches its final angle."],[0.113,"Locked upright","The fixing bolt holds the post against the bracket."],[0.132,"Middle deck","The hexagonal steel frame fits between the posts."],[0.151,"Bolted plates","Two through-bolts secure each folded plate to its timber post."],[0.231,"Base frame","The lower frame ties the six posts together."],[0.275,"Lantern roof","Six steel sectors meet at the crown."],[0.327,"Ridge joint","Plates underneath the seam join the two sloping ribs."],[0.38,"Crown connection","Upper plates tie the paired ribs near the crown."],[0.42,"Roof skin","Two ceiling halves and a plywood skin close the frame."],[0.454,"Complete lantern","The lantern lifts onto the upper platform as one unit."],[0.514,"Removable trolleys","Two frames slot into the base. Six Räder Busch Hebewunder pneumatic castors lift the entire lighthouse clear of the stage."],[0.617,"Set model","The lighthouse, shed and church share one stage."],[0.737,"Split roof","The two halves slide apart along the ridge to clear the tree."],[0.772,"Removable walls","The wall panels lift away independently of the tree."],[0.829,"Hinged panel","An L-shaped pin joins the front panel to the timber roof frame."],[0.856,"Tree foot","The trunk slides over a single pin on the floor frame."],[0.882,"Tree to shed","An L-shaped pin slides through the sleeves of the two Splint40 leaves."],[0.891,"Nested tubes","A 35 mm branch tube slides into a 40 mm sleeve."],[0.918,"Hand-formed branches","Alupex tubing bends into natural curves and slides into welded aluminium receivers."],[0.96,"Workshop","The lantern frame during fabrication."]],"gallery":[["53_2","The lantern frame in the workshop."],["53_1","Set concept by José Cura for the cancelled staging."],["plate1","First folded bracket for the centre platform. The drawing shows the flat pattern and folded part."],["plate2","Return plate with a second bend for the centre platform. The drawing shows the flat pattern and folded part."],["plate3","Wider four-hole plate for the centre platform. The drawing shows the flat pattern and folded part."],["53_12","Lantern roof construction drawing."],["54_11","The shed, tree and shared base in an exploded drawing."],["54_7","Inside the shed, looking up at the tree mount."],["54_3","The tree takes shape alongside the deck panels."]]},{"id":"charon","units":1.58,"steps":[[0,"Swing arm","Early layout with schematic drive units and jack."],[0.09167,"Pivot assembly","Removable pin and two flanged bushings per sleeve."],[0.23229000000000002,"Dolly chassis","Internal swing arm and four swivel casters."],[0.31417,"Jack mounts","12 V jack between chassis and swing arm."],[0.38359,"Pivot tubes","Removable side plates and separate jack mounts."],[0.50374,"Jack retraction","Retracted jack with swing arm raised."],[0.58384,"Free rolling","Drive wheels clear of the floor, casters in contact."],[0.65682,"Twin podiums","Opposing drive orientations."],[0.68886,"Reusable podiums","Two modular platforms, 2 m × 1 m each."],[0.76095,"Hull","Curved timber cladding across both podiums."],[0.826,"Stage layout","Two mountain flats, three pairs of side pieces and overhead borders."],[0.91,"The Underworld","Boat downstage of staggered flats in Jaanus Laagriküll’s set."]],"gallery":[["plan","Stage plan with the boat, revolve, mountain flats and flying positions. Drawing by Gregor Jürna."],["charon-frame","Workshop footage · the steel hull and mast before the deck panels go on."],["charon-wheels","Workshop footage · the end of the chassis, a temporary clamp and a swivel caster."]]},{"id":"rebane","units":0.99,"steps":[[0,"Adult vixen","3D printing was much faster than soldering 20 wire frames by hand."],[0.1725,"Dog","Scanned frame with round eye loops and an extended muzzle."],[0.3375,"Young vixens","Print model with narrower cheeks and pointed ears."],[0.4395,"Print layout","Four frames nested diagonally on one bed."],[0.56625,"Print layers","442 layers with temporary supports beneath the ears."],[0.778,"Print supports","Temporary bridges hold the thin loops in place during printing."],[0.878,"Väike kaval rebane","Young vixen mask after support removal."]],"gallery":[["50_1","The narrow cheek loops after support removal."],["50_4","A young vixen with the print supports still attached."],["50_3","The printed frame in profile."]]},{"id":"kangoo","units":1.47,"steps":[[0,"Cabin scan","Clearances between door trim, roof and seatbacks."],[0.15,"Upright partition","Two roof latches on the tall grille behind the bench."],[0.22,"Travel position","Dog bed between the boot supports."],[0.343,"Rear platform","Short grille hinged towards the rear door supports."],[0.394,"Seat clearance","Front seats tipped forward, rear backrests folded flat."],[0.507,"Front platform","Tall grille resting on the folded rear seatbacks."],[0.596,"Telescoping section","12 sliding tubes linked by one end rail."],[0.702,"Full extension","End rail just behind the tilted front seats."],[0.76,"Sleeping position","Mattress across both grilles, storage underneath."],[0.9,"Parked for the night","The dog’s bed and sleeping bag share the raised platform."]],"gallery":[["3_12","The short-wheelbase van."],["3_2","The cabin scan captures the interior envelope."],["3_4","Checking the steel frame on the bench."],["3_6","Checking the frame against a timber guide during fitting."],["3_9","The partition upright behind the seats."],["scanfit","Checking the frame against the original cabin scan in Inventor."],["latch","The upper draw latch secures the upright grille."],["folded","Both grilles down in the installed van."],["extend","The smaller tubes slide out of the main grille toward the front seats."],["kang-ride","On the road. Both grilles upright and the dog’s bed on the boot floor."],["kang-side","The sliding tubes reach the end rail behind the front seats."],["kang-extended","The fully extended platform seen through the rear doors."],["kang-sleep","Parked for the night. The dog’s bed and sleeping bag share the raised platform."]]},{"id":"pikler","units":1.24,"steps":[[0,"Hole grid","18 mm birch plywood, 11 mm holes at 50 mm centres, M10 bolts."],[0.111,"Frame","Two panels joined at the ridge and linked by base rails."],[0.24,"Printed corner","Ridge fitting bolted through the plywood."],[0.425,"3D-printed holds","Custom grip shapes on one grid · Select a hold to replay printing."],[0.623,"Rail position","90° rotation onto a second pair of holes."],[0.765,"Grip spacing","Adjustable reach between holds."],[0.907,"Installed grips","Short pegs and long rails in both orientations."]],"gallery":[["pik","A mix of horizontal and vertical grips on the finished frame."],["26_4","The triangular frame in the assembly model."],["26_6","The panel and strip layouts share an 18 mm plywood sheet."],["26_5","The CNC-cut panels at pickup."],["26_8","The corner connector."],["26_9","A hold with a fixing at each end."]]},{"id":"valofab","units":1.14,"steps":[[0,"Hand drafting","Manual offsets of both letter contours in Rhino."],[0.298,"Grasshopper","P6 definition for face, side strips and backing."],[0.62,"Valofab Studio","Adjustable letter depth controls both strip widths."],[0.858,"DXF output","Mirrored face, drilled backing and LED layout."]],"gallery":[["manual","Tracing the edge of a letter in Rhino."],["draft","Manual Rhino drawing with separate letter outlines."],["gh","Rhino and the Grasshopper definition side by side."],["p6_02","The P6 definition, reconstructed from the December 2024 Grasshopper file."],["p6_01","P6 inputs and fabrication outputs."],["44_5","Selecting and editing the side profile in Valofab."],["44_4","The profile picker in the workshop pilot."],["p6_07","A profile section in the browser editor."],["p6_13","Dimensions of the rear frame."],["44_8","Mirrored contours for the acrylic face."],["44_9","Backing outlines with mounting holes."],["44_11","LED centres on the same letterforms."]]},{"id":"van","units":1.32,"steps":[[0,"Accessory panels","Flat cutting layout with flanges along the edges."],[0.065,"CNC routing","Perforated faces with solid margins for folding."],[0.122,"Panel folds","Short tabs clear of the long flanges."],[0.219,"Cabinet blank","29 slots, stepped top and a 105 mm rear cutout."],[0.288,"Base folds","Four mitred flanges folded before the sides."],[0.368,"Side folds","Two 90° folds, short side first."],[0.555,"Cabinet fittings","Timber worktop, shelf, removable bin and fridge."],[0.812,"Side fittings","Perforated bag rack and worktop tap."],[0.939,"Installed cabinet","Open front for aisle access to the bin and fridge."]],"gallery":[["49_1","The installed cabinet with the storage bin above the fridge."],["vanpattern","Cabinet flat pattern, redrawn from the original DXF. The numbers follow the marked bend order."],["vanshell","The folded aluminium shell before installation."],["49_11","The workshop cutting sheet."],["49_8","Routing the perforations on the CNC bed."],["49_7","Checking the folded panel before installation."],["49_10","Clearance beside the bed in the finished van."]]},{"id":"tab","units":1.25,"steps":[[0,"Architectural concept","Brasebin Terrisse proposed a 45 m shelter with walls of reclaimed brick and concrete."],[0.305,"Steel detail","Posts, footplates and cross-bracing · Ruuben-Jaan Rekkor, RMDR OÜ."],[0.435,"Parallel frames","Two matching frames with tall posts on the same side."],[0.508,"Gabion cavity","200 mm cavity between baskets for posts and braces."],[0.622,"Wall infill","Two courses of baskets filled with reclaimed brick and concrete."],[0.701,"Glulam beams","Two sloping beams on four steel plates."],[0.736,"Rafter lap","600 mm side-by-side overlap per rafter."],[0.81,"Roof covering","Corrugated sheets on paired rafters."],[0.923,"Balti jaam, Tallinn","Completed bay · Photograph by Gregor Jürna."]],"gallery":[["proposal","Architectural proposal for a 45 m bus shelter by Brasebin Terrisse."],["tab13","Construction plan of the pavilion. Brasebin Terrisse."],["tab14","Elevation of the sloping roof and gabion wall. Brasebin Terrisse."],["tab15","Section between the two gabion walls. Brasebin Terrisse."],["tab16","Steel posts, bracing and base plate. Detail from RMDR OÜ, Ruuben-Jaan Rekkor."],["2_1","The completed pavilion at Balti jaam. Photograph by Gregor Jürna."],["2_5","Recovered masonry before assembly."],["2_17","Steel members laid out on site."],["2_7","The canopy connection during construction."],["2_3","Seating against the gabion wall. Photograph by Gregor Jürna."]]},{"id":"vorm","units":1.32,"steps":[[0,"Split mould","Removable printed sections around the spherical ends."],[0.18,"Extended arm","Three spheres in line on the longer arm."],[0.324,"Interlock","Illustrative compression and spring-back between four spheres."],[0.506,"Grid offset","Half a cell along X, Y and Z."],[0.604,"Interlocking grids","Two vertical pairs join the layers of horizontal casts."],[0.855,"Physical model","A single cast beside the interlocking stack."]],"gallery":[["mould","The printed mould separates in sections."],["cast","Opening the physical mould after casting."],["lock","The plan shows the half-cell offset along both horizontal axes."],["layer","A vertical piece joins adjacent layers."],["6_1","The assembled model beside the window."],["6_6","Two versions of the mould."],["6_2","Surface and seams on the cast units."],["6_8","Testing the lock between adjacent pieces."],["6_7","The workshop assembly."]]},{"id":"lasnamae","units":0.8,"steps":[[0,"Laagna Road","Bridge and red tower as survey landmarks."],[0.235,"Flight coverage","Camera positions in blue, with overlapping aerial views."],[0.468,"Survey comparison","Drag the divider between the drone survey and city model."]],"gallery":[["1_1","The reconstructed section of Laagna Road."],["1_2","Aerial view along the road."],["flight","The flight plan over Laagna Road, June 2019."],["1_4","Camera alignment over the survey area."],["1_7","The tower in the photogrammetric model."],["1_8","Municipal building volumes at the same location."]]},{"id":"koha","units":1.23,"steps":[[0,"Crossed kerfs","Two angled cuts cross inside the timber, leaving the outer ply intact."],[0.15,"Bent member","The wedges come out and the inner faces close for gluing."],[0.35,"Front arms","Bent members spanning pairs of triangular cores."],[0.545,"Third face","One bent member per face of the triangular core."],[0.698,"Fourth arm","Six bent members around four triangular cores."],[0.884,"Plywood joint","Three visible arms with kerfs at each bend."],[0.965,"Structural proposal","Repeating four-way joints across the timber structure."]],"gallery":[["11_1","The outer ply runs continuously around each bend."],["11_3","Concept sheet showing the junction and the proposed installation."],["11_2","An interior view of the proposed timber network."],["11_4","Installation section and site study."],["11_5","The proposed installation seen from the street."]]},{"id":"kuurakas","units":1.64,"steps":[[0,"Stage elevation","The marked elevation sets the balcony level."],[0.047,"Balcony modules","The centre span separates from the two stair landings."],[0.106,"Support spacing","The inner posts set the 5.8 m span for the beam study."],[0.167,"Beam selection","R10 · Self-weight and a 150 kg centre load."],[0.391,"200 × 50 × 4 mm","This aluminium tube was in stock and gave acceptable deflection for its weight."],[0.525,"Perimeter and spine","Each module uses the same 200 × 50 mm tube for its perimeter and central spine."],[0.607,"Stringers","The stringers run from the spine to the outer beams and support the deck."],[0.657,"Structural model","Posts support the balcony between two matching staircases."],[0.748,"Cladding","Deck panels, stairs and column casings cover the frame."],[0.893,"Clad model","The three balcony modules meet in front of the arched opening."]],"gallery":[["k1","Marked front elevation from the design atlas."],["k0","Marked plan from the same atlas."]]}].map(({id,units,steps,gallery})=>{
  const r=credits[id];return [id,escapeField(r.title),r.discipline,r.year,units,r.object,r,steps,gallery];
 });
 const src=id=>"media/"+id+".webp";
@@ -2003,10 +2130,17 @@ function projectCutout(id,prefix){
 const assemblyCount=projects.filter(p=>p[4]>0).length;
 // The same clock drives playback, scrubbing and scroll distance. Shorten
 // the seated joint to full frame, then give the form study its own hold.
-const liideClock=q=>q-.30*cl((q-.38)/.48)+.144*cl((q-.892)/.022);
-const liidePose=t=>t+.30*cl((t-.38)/.18)-.144*cl((t-.592)/.166);
-const scrubLiide=q=>cl((liideClock(q)-.132)/.712);
-const poseLiide=u=>liidePose(.132+.712*cl(u));
+// Give the configurator its own time before the dowels seat, preserving
+// every existing assembly pose and deep link. Both maps work in reverse.
+const angleStart=.184,angleEnd=.218,angleHold=.405,liideSpan=.712+angleHold;
+const angleProgress=q=>cl((q-angleStart)/(angleEnd-angleStart));
+const liideClock=q=>q+angleHold*angleProgress(q)-.30*cl((q-.38)/.48)+.144*cl((q-.892)/.022);
+function liidePose(t){
+ t-=angleHold*cl((t-angleStart)/(angleEnd-angleStart+angleHold));
+ return t+.30*cl((t-.38)/.18)-.144*cl((t-.592)/.166)
+}
+const scrubLiide=q=>cl((liideClock(q)-.132)/liideSpan);
+const poseLiide=u=>liidePose(.132+liideSpan*cl(u));
 // Seconds and mechanical positions in Peter Grimes. Slow down at
 // connections. Both the scrubber and playback run on this same clock.
 const pgBeats=[
@@ -2042,7 +2176,7 @@ function remapBay(v,a,b){
 const onRail=(i,q)=>i===0?scrubLiide(q):i===1?pgPosition(q):i===8?remapBay(q,.305,.135):cl(q);
 const fromRail=(i,u)=>i===0?poseLiide(u):i===1?pgPose(u):i===8?remapBay(u,.135,.305):cl(u);
 const maskPose=q=>cl(q/.75);
-const durations=[22000*.712,pgSeconds*1000,35600,21600,31500,22500,18500,25800,23700,20200,12100,21200,24700];
+const durations=[22000*liideSpan,pgSeconds*1000,35600,21600,31500,22500,18500,25800,23700,20200,12100,21200,24700];
 
 // Photo contours refer to the unmodified shot. The masks live in SVG so the full image is still available in the album.
 const traces={
@@ -2106,7 +2240,7 @@ function detailControls(s){
  s.step.appendChild(nav)
 }
 const choices={
- 0:[['Joint',.155],['Fit',.368],['Frame',.889],['Freeform',.911],['Test',.996]],
+ 0:[['Joint',.155],['Angles',.201],['Fit',.368],['Frame',.889],['Freeform',.911],['Test',.996]],
  1:[['Lift',.058],['Plates',.184],['Roof',.315],['Wheels',.532],['Set',.673],['Shed',.803],['Tree',.888],['Photo',.993]],
  2:[['Pivot',.14],['Lift',.615],['Podiums',.724],['Boat',.815],['Set',.924]],
  3:[['Adult',.10],['Dog',.274],['Young',.383],['Print',.75],['Supports',.818],['Mask',.996]],
@@ -2281,7 +2415,7 @@ function studyFrame(s){
    if(q===lastProgress)return previousCover;
    lastProgress=q;
    if(data){
-     let active=0,thresholds=({0:[0,.218,.397,.892,.952],1:grimesChapters,2:[0,.314,.656,.76,.826],3:[0,.1725,.3375,.4395,.778,.878],4:[0,.22,.343,.507,.596,.702,.76,.9],5:[0,.24,.425,.623,.765,.907],6:[0,.298,.62,.858],7:[0,.065,.219,.288,.368,.555,.939],8:[0,.305,.508,.736,.81,.923],9:[0,.18,.324,.506,.604,.855],10:[0,.235,.468],11:[0,.15,.35,.545,.698,.906],12:[0,.047,.106,.167,.391,.525,.607,.748]})[i];
+     let active=0,thresholds=({0:[0,.184,.218,.397,.892,.952],1:grimesChapters,2:[0,.314,.656,.76,.826],3:[0,.1725,.3375,.4395,.778,.878],4:[0,.22,.343,.507,.596,.702,.76,.9],5:[0,.24,.425,.623,.765,.907],6:[0,.298,.62,.858],7:[0,.065,.219,.288,.368,.555,.939],8:[0,.305,.508,.736,.81,.923],9:[0,.18,.324,.506,.604,.855],10:[0,.235,.468],11:[0,.15,.35,.545,.698,.906],12:[0,.047,.106,.167,.391,.525,.607,.748]})[i];
      active=thresholds.findLastIndex(t=>q>=t);
      if(prevTag!==active){buttonList.forEach((b,j)=>b.setAttribute('aria-pressed',j===active));prevTag=active}
    }
@@ -4470,7 +4604,7 @@ function fallback(s){
  view.onclick=()=>openProject(s.i,outcome[s.i]);s.plate.replaceChildren(view);
 }
 function render(s,moving){
- if(!s.draw||!s.near)return;
+ if(!s.draw||!s.near||(!s.i&&s.stage.classList.contains('showing-joint')))return;
  try{s.draw(s.q,moving,s.yaw,s.pitch)}catch{fallback(s);return}s.dirty=false;s.was=s.q;
  clearTimeout(s.timer);
  if(moving)s.timer=setTimeout(()=>{if(!s.drag&&s.near)render(s,false)},160);
@@ -4479,14 +4613,18 @@ const stillFrames=[.889,.992,.996,.996,.996,.996,.744,.993,.993,.975,.844,.947,.
 function tick(s){
  const b=s.el.getBoundingClientRect();
  s.near=b.bottom>-350&&b.top<innerHeight+350;
- if(!s.near)return;
+ if(!s.near){if(!s.i)window.scrollJoint(s.stage,null);return}
  const limit=b.height-s.frame.offsetHeight,progress=limit>0?-b.top/limit:0;
  // An animation frame or a keyboard step can be a fraction of a CSS pixel.
  // Preserve that precise pose until the visitor scrolls away.
  if(!reduce.matches&&s.fixed!=null&&Math.abs(b.top+limit*onRail(s.i,s.fixed))>1.25)s.fixed=undefined;
  const q=s.fixed??(reduce.matches?stillFrames[s.i]:fromRail(s.i,progress));
  const was=s.q;s.q=q;prepare(s);
- if(!s.i)s.stage.classList.toggle('ready',q>=.825);
+ if(!s.i){
+   s.stage.classList.toggle('ready',q>=.825);
+   const inStudy=q>=angleStart&&q<angleEnd;
+   window.scrollJoint(s.stage,inStudy?angleProgress(q):null,()=>selectStage(s,.368))
+ }
  if(s.draw?.update){try{s.draw.update(q)}catch{fallback(s)}}
 
  const steps=s.p[7],index=steps.findLastIndex(([t])=>q+.00022>=t);
@@ -4673,7 +4811,7 @@ function navigate(id,smooth=false){
    if(s){aim(s);seek(s,Number(step[2])/1000);s.title.focus({preventScroll:true});return}
  }
  let n=projects.findIndex(p=>p[0]===id);
- const landmarks={"jack":[2,0.445],"podiums":[2,0.724],"hull":[2,0.815],"drive":[2,0.01],"workshop":[2,0.815],"underworld":[2,0.924],"performance":[2,0.924],"tower":[1,0.493],"lift":[1,0.058],"pivot":[1,0.086],"bolt":[1,0.107],"brackets":[1,0.115],"middle":[1,0.141],"plates":[1,0.184],"lantern":[1,0.315],"seam":[1,0.363],"apex":[1,0.395],"wheels":[1,0.532],"roofsplit":[1,0.759],"hinge":[1,0.842],"hinge-pin":[1,0.852],"tree":[1,0.879],"splint":[1,splintEntry],"tree-pin":[1,splintHome],"branch":[1,0.902],"receiver":[1,0.9316],"alupex":[1,0.944],"set":[1,0.673],"build":[1,0.997],"socket":[0,0.998],"frame":[0,0.889],"freeform":[0,0.911],"bend":[11,0.282],"shed":[1,0.803],"lap":[8,0.784],"canopy":[8,0.866],"cutout":[8,0.928],"architects":[8,0.047],"steel":[8,0.338],"leg":[8,0.399],"frames":[8,0.494],"gabions":[8,0.619],"walls":[8,0.699],"pavilion":[8,0.994],"cnc":[7,0.092],"blank":[7,0.266],"folds":[7,0.348],"shell":[7,0.55],"cabinet":[7,0.867],"fitted":[7,0.993],"flights":[10,0.33],"mould":[9,0.06],"kerfs":[11,0.124],"cores":[11,0.475],"third":[11,0.608],"joint":[11,0.806],"prototype":[11,0.947],"network":[11,0.985],"adult":[3,0.13125],"dog":[3,0.27375],"cubs":[3,0.384],"layers":[3,0.725],"supports":[3,0.818],"foxes":[3,0.911],"rebane-stage":[3,0.996],"ride":[4,0.269],"seats":[4,0.465],"tube":[4,0.675],"support":[4,0.578],"bulkhead":[4,0.738],"sleep":[4,0.798],"camp":[4,1],"extended":[4,1],"night":[4,1],"profiles":[12,0.259],"kuurakas":[12,0.259],"elevation":[12,0.012],"volume":[12,0.967],"stairs":[12,0.776],"modules":[12,0.081],"span":[12,0.155],"chosen":[12,0.434],"stock":[12,0.434],"perimeter":[12,0.58],"stringers":[12,0.639],"structure":[12,0.717],"clad":[12,0.978],"ridge":[5,0.36],"holds":[5,0.581],"print":[5,0.526],"match":[5,0.834],"climb":[5,0.994],"lightbox":[6,0.561],"grasshopper":[6,0.475],"studio":[6,0.75],"drawings":[8,0.272],"cast":[9,0.28],"flex":[9,0.422],"lock":[9,0.559],"stack":[9,0.812],"window":[9,0.978],"compare":[10,0.79]};
+ const landmarks={"jack":[2,0.445],"podiums":[2,0.724],"hull":[2,0.815],"drive":[2,0.01],"workshop":[2,0.815],"underworld":[2,0.924],"performance":[2,0.924],"tower":[1,0.493],"lift":[1,0.058],"pivot":[1,0.086],"bolt":[1,0.107],"brackets":[1,0.115],"middle":[1,0.141],"plates":[1,0.184],"lantern":[1,0.315],"seam":[1,0.363],"apex":[1,0.395],"wheels":[1,0.532],"roofsplit":[1,0.759],"hinge":[1,0.842],"hinge-pin":[1,0.852],"tree":[1,0.879],"splint":[1,splintEntry],"tree-pin":[1,splintHome],"branch":[1,0.902],"receiver":[1,0.9316],"alupex":[1,0.944],"set":[1,0.673],"build":[1,0.997],"angles":[0,0.201],"socket":[0,0.998],"frame":[0,0.889],"freeform":[0,0.911],"bend":[11,0.282],"shed":[1,0.803],"lap":[8,0.784],"canopy":[8,0.866],"cutout":[8,0.928],"architects":[8,0.047],"steel":[8,0.338],"leg":[8,0.399],"frames":[8,0.494],"gabions":[8,0.619],"walls":[8,0.699],"pavilion":[8,0.994],"cnc":[7,0.092],"blank":[7,0.266],"folds":[7,0.348],"shell":[7,0.55],"cabinet":[7,0.867],"fitted":[7,0.993],"flights":[10,0.33],"mould":[9,0.06],"kerfs":[11,0.124],"cores":[11,0.475],"third":[11,0.608],"joint":[11,0.806],"prototype":[11,0.947],"network":[11,0.985],"adult":[3,0.13125],"dog":[3,0.27375],"cubs":[3,0.384],"layers":[3,0.725],"supports":[3,0.818],"foxes":[3,0.911],"rebane-stage":[3,0.996],"ride":[4,0.269],"seats":[4,0.465],"tube":[4,0.675],"support":[4,0.578],"bulkhead":[4,0.738],"sleep":[4,0.798],"camp":[4,1],"extended":[4,1],"night":[4,1],"profiles":[12,0.259],"kuurakas":[12,0.259],"elevation":[12,0.012],"volume":[12,0.967],"stairs":[12,0.776],"modules":[12,0.081],"span":[12,0.155],"chosen":[12,0.434],"stock":[12,0.434],"perimeter":[12,0.58],"stringers":[12,0.639],"structure":[12,0.717],"clad":[12,0.978],"ridge":[5,0.36],"holds":[5,0.581],"print":[5,0.526],"match":[5,0.834],"climb":[5,0.994],"lightbox":[6,0.561],"grasshopper":[6,0.475],"studio":[6,0.75],"drawings":[8,0.272],"cast":[9,0.28],"flex":[9,0.422],"lock":[9,0.559],"stack":[9,0.812],"window":[9,0.978],"compare":[10,0.79]};
  if(Object.hasOwn(landmarks,id)){
    const [index,position]=landmarks[id],s=seq[index];
    aim(s);if(id==='splint')showSplint(s);else seek(s,position);
